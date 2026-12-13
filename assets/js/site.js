@@ -1,4 +1,4 @@
-/* 星拾官网 · 页面通用行为：版本号填充、复制直链、当前年份。 */
+/* 星拾官网 · 页面通用行为：标题按行升起、版本号填充、复制直链、当前年份。 */
 
 (function () {
   'use strict';
@@ -8,7 +8,74 @@
     else fn();
   }
 
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 把标题拆成「视觉行」，每行一个 .line，行内文字外包 .line-inner 做升起动画。
+     原 <br> 保留在测量流里，所以换行位置和拆行前一致。
+     不拆时文字保持原样可见，拆坏了也只是没有动画，不会消失。 */
+  function splitLines(el) {
+    var holder = document.createElement('span');
+    var probes = [];
+
+    Array.from(el.childNodes).forEach(function (node) {
+      if (node.nodeType === 1 && node.nodeName === 'BR') {
+        holder.appendChild(document.createElement('br'));
+        return;
+      }
+      var text = (node.textContent || '').replace(/\s+/g, '');
+      if (!text) return;
+      // 元素（例如 .nw 不折行的词组）保留类名，测量时才能维持不折行
+      var wrap = document.createElement('span');
+      if (node.nodeType === 1 && node.className) wrap.className = node.className;
+      Array.from(text).forEach(function (ch) {
+        var probe = document.createElement('span');
+        probe.textContent = ch;
+        wrap.appendChild(probe);
+        probes.push(probe);
+      });
+      holder.appendChild(wrap);
+    });
+
+    if (!probes.length) return;
+
+    el.textContent = '';
+    el.appendChild(holder);
+
+    // 按 offsetTop 归组：同一行的字 offsetTop 相同，<br> 之后的字会落进新组
+    var lines = [];
+    var currentTop = null;
+    probes.forEach(function (probe) {
+      if (currentTop === null || Math.abs(probe.offsetTop - currentTop) > 1) {
+        currentTop = probe.offsetTop;
+        lines.push([]);
+      }
+      lines[lines.length - 1].push(probe.textContent);
+    });
+
+    el.textContent = '';
+    lines.forEach(function (chars, index) {
+      if (!chars.length) return;
+      var line = document.createElement('span');
+      line.className = 'line';
+      var inner = document.createElement('span');
+      inner.className = 'line-inner';
+      inner.style.setProperty('--i', String(index));
+      inner.textContent = chars.join('');
+      line.appendChild(inner);
+      el.appendChild(line);
+    });
+
+    el.classList.add('is-armed');
+  }
+
   ready(function () {
+    // 大标题按行升起：只在允许动效时拆行
+    if (!reduce) {
+      document.querySelectorAll('[data-lines]').forEach(function (el) {
+        splitLines(el);
+      });
+    }
+
     // 年份
     document.querySelectorAll('[data-year]').forEach(function (el) {
       el.textContent = String(new Date().getFullYear());

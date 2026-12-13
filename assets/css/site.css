@@ -1,4 +1,4 @@
-﻿/* 星拾官网 · 全站样式（液态玻璃 · 浅色冷调）
+/* 星拾官网 · 全站样式（液态玻璃 · 浅色冷调）
    规则见 AGENTS.md §5.1：玻璃皮肤允许 0.1–0.16 的灰黑淡投影与半透明白填充，
    仍不允许多层卡片嵌套、渐变、发光、彩色阴影与粗边框。 */
 
@@ -57,7 +57,24 @@ body {
 
 h1, h2, h3 { margin: 0; font-weight: 600; color: var(--text); line-height: 1.3; }
 h1 { font-size: var(--fs-xl); line-height: 1.16; letter-spacing: -.01em; }
-h1 em { font-style: normal; white-space: nowrap; }
+
+/* 大标题按行升起：JS 拆成 .line > .line-inner，逐行延迟 */
+[data-lines] .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .1em;
+  margin-bottom: -.1em;
+}
+[data-lines] .line-inner { display: block; }
+.nw { white-space: nowrap; }
+[data-lines].is-armed .line-inner {
+  animation: line-rise 720ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes line-rise {
+  from { opacity: 0; transform: translateY(105%); }
+  to { opacity: 1; transform: translateY(0); }
+}
 h2 { font-size: var(--fs-md); }
 h3 { font-size: var(--fs-sm); }
 p { margin: 0; }
