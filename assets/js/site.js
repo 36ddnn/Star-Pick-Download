@@ -11,6 +11,54 @@
     return /Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(ua) ? 'android' : 'pc';
   }
 
+  function detectInApp() {
+    var ua = navigator.userAgent || '';
+    if (/MicroMessenger/i.test(ua)) return 'wechat';
+    if (/\sQQ\//i.test(ua) && !/MQQBrowser/i.test(ua)) return 'qq';
+    return null;
+  }
+
+  // 微信 / QQ 内置浏览器会拦下载，这里只做引导：点右上角用系统浏览器打开
+  function showInAppTip(kind) {
+    var copy = kind === 'wechat'
+      ? { title: '微信里下载会被拦', text: '点右上角「···」，选「在浏览器中打开」，再点下载就正常了。' }
+      : { title: 'QQ 里下载会被拦', text: '点右上角「···」，选「在浏览器打开」，再点下载就正常了。' };
+
+    var wrap = document.createElement('div');
+    wrap.className = 'inapp';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-labelledby', 'inapp-title');
+    wrap.innerHTML =
+      '<div class="inapp__mask" data-inapp-close></div>' +
+      '<span class="inapp__arrow" aria-hidden="true">\u2197</span>' +
+      '<div class="inapp__sheet">' +
+        '<p class="inapp__title" id="inapp-title">' + copy.title + '</p>' +
+        '<p class="inapp__text">' + copy.text + '</p>' +
+        '<button type="button" class="btn btn--sm" data-inapp-close>\u77e5\u9053\u4e86</button>' +
+      '</div>';
+
+    function close() {
+      wrap.classList.add('is-gone');
+      window.setTimeout(function () { wrap.remove(); }, 180);
+    }
+
+    wrap.addEventListener('click', function (e) {
+      if (e.target.closest('[data-inapp-close]')) close();
+    });
+
+    document.body.appendChild(wrap);
+    void wrap.offsetWidth;   // 先落地再开过渡，避免首帧直接跳到最后状态
+    wrap.classList.add('is-open');
+
+    var btn = wrap.querySelector('button');
+    if (btn) btn.focus({ preventScroll: true });
+
+    function onKey(e) {
+      if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); }
+    }
+    document.addEventListener('keydown', onKey);
+  }
+
   function fill(el, text) {
     el.textContent = text;
     el.classList.remove('is-loading');
@@ -86,6 +134,19 @@
   document.documentElement.classList.add(
     detectPlatform() === 'android' ? 'is-android' : 'is-pc'
   );
+
+  // 供其他脚本复用（下载页据此不自动跳转）
+  window.XS_INAPP = detectPlatform() === 'android' ? detectInApp() : null;
+
+  ready(function () {
+    var inApp = window.XS_INAPP;
+    if (!inApp) return;
+    try {
+      if (sessionStorage.getItem('xs-inapp-tip') === '1') return;
+      sessionStorage.setItem('xs-inapp-tip', '1');
+    } catch (e) { /* 隐私模式下 sessionStorage 会抛错，照常提示 */ }
+    window.setTimeout(function () { showInAppTip(inApp); }, 500);
+  });
 
   ready(function () {
     // 大标题按行升起：只在允许动效时拆行

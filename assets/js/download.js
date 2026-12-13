@@ -140,7 +140,12 @@
         return;
       }
 
+      if (window.XS_INAPP) {
+      setStatus('当前是微信/QQ 内置浏览器，先按提示用系统浏览器打开再下载', 'v' + target.version);
+      setBar(0);
+    } else {
       startCountdown(wanted, target);
+    }
     });
   }
 
