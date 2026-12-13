@@ -20,6 +20,9 @@
   --s4: 16px;
   --s5: 24px;
   --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
 
   --r-sm: 6px;
   --r-md: 10px;
@@ -29,11 +32,13 @@
   --fs-xs: 13px;
   --fs-sm: 15px;
   --fs-md: 20px;
-  --fs-xl: clamp(26px, 3.2vw, 38px);
+  --fs-xl: clamp(26px, 3vw, 36px);
 
   --sans: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --wrap: 1120px;
-  --pad: var(--s6);
+  --wrap: 1080px;
+  --pad: var(--s7);
+  --gutter: var(--s6);
+  --section: var(--s9);
 
   /* 动效：按钮走弹簧（带回弹），卡片走缓出（不弹） */
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
@@ -238,22 +243,22 @@ code {
 
 /* ---------- 首屏 ---------- */
 
-.hero { padding-block: var(--s6) var(--s6); }
+.hero { padding-block: var(--s8) var(--s9); }
 
 .hero__grid {
   display: grid;
-  grid-template-columns: 1fr .95fr;
-  gap: var(--s6);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
   align-items: center;
 }
 
 .hero__lead {
   max-width: 38ch;
-  margin-top: var(--s4);
+  margin-top: var(--s5);
   color: var(--muted);
 }
 
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
 
 .stage { position: relative; }
 .shot-pc { margin: 0; position: relative; z-index: 1; }
@@ -263,7 +268,7 @@ code {
 }
 .shot-phone {
   position: absolute;
-  right: -4%;
+  right: 0;
   bottom: 12%;
   width: 28%;
   max-width: 176px;
@@ -279,13 +284,14 @@ code {
 /* 浮在截图上的规格玻璃条 */
 .stage__spec {
   position: absolute;
-  left: 0;
+  inset-inline: 0;
   bottom: 0;
   transform: translateY(38%);
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: var(--s2) var(--s5);
-  padding: var(--s3) var(--s4);
+  padding: var(--s3) var(--s5);
   z-index: 3;
   list-style: none;
   font-size: var(--fs-xs);
@@ -295,13 +301,13 @@ code {
 
 /* ---------- 区块 ---------- */
 
-.section { padding-block: var(--s6); border-top: 1px solid var(--line); }
+.section { padding-block: var(--section); border-top: 1px solid var(--line); }
 
 .duo {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--s5);
-  margin-top: var(--s5);
+  gap: var(--gutter);
+  margin-top: var(--s6);
 }
 
 .plat { position: relative; }
@@ -348,12 +354,12 @@ code {
 .spec-card .plat__foot { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
 
 /* 功能：细线分组的行 */
-.index { margin-top: var(--s5); }
+.index { margin-top: var(--s6); }
 .index__row {
   display: grid;
-  grid-template-columns: 40px minmax(0, 190px) minmax(0, 1fr);
-  gap: var(--s4);
-  padding-block: var(--s4);
+  grid-template-columns: 3.5em minmax(0, 190px) minmax(0, 1fr);
+  gap: var(--gutter);
+  padding-block: var(--s5);
   border-top: 1px solid var(--line);
 }
 .index__row:last-child { border-bottom: 1px solid var(--line); }
@@ -365,8 +371,8 @@ code {
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--s5);
-  margin-top: var(--s5);
+  gap: var(--gutter);
+  margin-top: var(--s6);
 }
 .frame { margin: 0; }
 .frame img {
@@ -378,8 +384,8 @@ code {
 .phones {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--s5);
-  margin-top: var(--s5);
+  gap: var(--gutter);
+  margin-top: var(--s6);
 }
 .phone { margin: 0; display: grid; justify-items: center; }
 .phone__screen {
@@ -399,11 +405,11 @@ code {
 .dl {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--s4);
-  margin-top: var(--s5);
+  gap: var(--gutter);
+  margin-top: var(--s6);
 }
 
-.dl__card { padding: var(--s4); }
+.dl__card { padding: var(--s5); }
 .dl__ver {
   display: flex;
   align-items: baseline;
@@ -420,7 +426,7 @@ code {
 .dl__card .btn { margin-top: var(--s4); }
 
 /* 常见问题 */
-.faq { margin-top: var(--s5); }
+.faq { margin-top: var(--s6); }
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary {
@@ -428,7 +434,7 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: var(--s5);
-  padding-block: var(--s4);
+  padding-block: var(--s5);
   cursor: pointer;
   font-size: var(--fs-sm);
   color: var(--text);
@@ -447,16 +453,15 @@ code {
 /* ---------- 页脚 ---------- */
 
 .foot {
-  margin-top: var(--s6);
   border-top: 1px solid var(--line);
-  padding-block: var(--s5);
+  padding-block: var(--s8);
   color: var(--muted);
 }
 .foot__inner {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: start;
-  gap: var(--s3) var(--s5);
+  gap: var(--s4) var(--gutter);
 }
 .foot strong { display: block; font-size: var(--fs-sm); letter-spacing: .12em; color: var(--text); }
 .foot__tagline { display: block; margin-top: var(--s1); font-size: var(--fs-xs); }
@@ -478,8 +483,8 @@ code {
 
 .dload__head {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: var(--s6);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
   align-items: start;
 }
 
@@ -526,10 +531,10 @@ code {
 .dload__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--s5);
-  margin-top: var(--s6);
+  gap: var(--gutter);
+  margin-top: var(--s8);
 }
-.ticket { padding: var(--s5); }
+.ticket { padding: var(--s6); }
 .ticket h2 { font-size: var(--fs-md); }
 .ticket__ver {
   display: flex;
@@ -549,12 +554,12 @@ code {
 
 /* ---------- 更新日志 ---------- */
 
-.log { margin-top: var(--s5); }
+.log { margin-top: var(--s6); }
 .release {
   display: grid;
   grid-template-columns: 180px 1fr;
-  gap: var(--s5);
-  padding-block: var(--s5);
+  gap: var(--gutter);
+  padding-block: var(--s6);
   border-top: 1px solid var(--line);
 }
 .release:last-child { border-bottom: 1px solid var(--line); }
@@ -591,6 +596,7 @@ code {
 /* ---------- 窄屏 ---------- */
 
 @media (max-width: 980px) {
+  :root { --pad: var(--s6); --section: var(--s8); }
   .hero__grid { grid-template-columns: 1fr; }
   .stage { order: -1; margin-bottom: var(--s6); }
   .shot-phone { display: none; }
@@ -607,6 +613,7 @@ code {
 }
 
 @media (max-width: 620px) {
+  :root { --pad: var(--s5); }
   .nav { display: none; }
   .index__row { grid-template-columns: 32px 1fr; }
   .index__desc { grid-column: 2; }
