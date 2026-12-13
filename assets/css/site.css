@@ -299,6 +299,40 @@ code {
 }
 .stage__spec b { color: var(--text); font-weight: 600; margin-left: var(--s1); }
 
+/* ---------- 骨架占位 ---------- */
+/* 版本号、发布日来自仓库接口，读不到之前先占一块灰条，避免数字跳字与布局抖动。
+   文本仍然留在 DOM 里（只是透明），脚本填完值后摘掉 is-loading。 */
+.is-loading {
+  position: relative;
+  display: inline-block;
+  min-width: var(--sk-w, 4.4em);
+  visibility: hidden;          /* 藏文字，但盒子仍占位 */
+}
+.is-loading::before {
+  content: "";
+  position: absolute;
+  inset: .16em 0;
+  border-radius: var(--r-sm);
+  background: rgba(11, 31, 58, .1);
+  visibility: visible;         /* 只露灰条 */
+  animation: sk-pulse 1.5s ease-in-out infinite alternate;
+}
+[data-ver-date].is-loading,
+[data-t-date].is-loading { --sk-w: 5.8em; }
+
+/* 截图解码前先垫一层浅灰，慢网下不会留白洞 */
+.frame img,
+.phone__screen img,
+.plat__figure img { background-color: rgba(11, 31, 58, .06); }
+
+@keyframes sk-pulse {
+  from { opacity: .5; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-loading::before { animation: none; opacity: .8; }
+}
+
 /* ---------- 区块 ---------- */
 
 .section { padding-block: var(--section); border-top: 1px solid var(--line); }
@@ -614,6 +648,7 @@ code {
 
 @media (max-width: 620px) {
   :root { --pad: var(--s5); }
+  .stage__spec { justify-content: flex-start; }
   .nav { display: none; }
   .index__row { grid-template-columns: 32px 1fr; }
   .index__desc { grid-column: 2; }

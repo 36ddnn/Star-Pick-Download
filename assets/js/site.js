@@ -3,6 +3,11 @@
 (function () {
   'use strict';
 
+  function fill(el, text) {
+    el.textContent = text;
+    el.classList.remove('is-loading');
+  }
+
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
@@ -87,13 +92,13 @@
         ['pc', 'android'].forEach(function (key) {
           var item = info[key];
           document.querySelectorAll('[data-ver="' + key + '"]').forEach(function (el) {
-            el.textContent = 'v' + item.version;
+            fill(el, 'v' + item.version);
           });
           document.querySelectorAll('[data-ver-date="' + key + '"]').forEach(function (el) {
-            el.textContent = item.published;
+            fill(el, item.published);
           });
           document.querySelectorAll('[data-ver-file="' + key + '"]').forEach(function (el) {
-            el.textContent = item.fileName;
+            fill(el, item.fileName);
           });
           document.querySelectorAll('[data-dl="' + key + '"]').forEach(function (el) {
             el.setAttribute('href', 'download.html?platform=' + key);

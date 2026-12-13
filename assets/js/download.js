@@ -18,9 +18,16 @@
   var cancelled = false;
   var timer = null;
 
+  function clearSkeleton(node) {
+    if (node) node.classList.remove('is-loading');
+  }
+
   function setStatus(text, detail) {
     if (el.statusText) el.statusText.textContent = text;
-    if (el.statusVer && detail) el.statusVer.textContent = detail;
+    if (el.statusVer && detail) {
+      el.statusVer.textContent = detail;
+      clearSkeleton(el.statusVer);
+    }
   }
 
   function setBar(percent) {
@@ -36,8 +43,8 @@
     var link = card.querySelector('[data-t-link]');
     var copy = card.querySelector('[data-t-copy]');
     var alt = card.querySelector('[data-t-alt]');
-    if (ver) ver.textContent = 'v' + info.version;
-    if (date) date.textContent = info.published;
+    if (ver) { ver.textContent = 'v' + info.version; clearSkeleton(ver); }
+    if (date) { date.textContent = info.published; clearSkeleton(date); }
     if (file) file.textContent = info.url;
     if (link) link.setAttribute('href', info.url);
     if (copy) copy.setAttribute('data-copy', info.url);
@@ -99,6 +106,7 @@
     }
 
     if (!window.XS) {
+      document.querySelectorAll('[data-t-ver], [data-t-date]').forEach(clearSkeleton);
       setStatus('检测脚本没加载，请手动下载', '');
       return;
     }
