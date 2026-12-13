@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>审美外挂 · 动效实验室</title>
+ <link rel="stylesheet" href="motion-kit.css"><script src="motion-kit.js" defer></script>
+</head>
+<body>
+ <a class="skip" href="#workbench">跳到交互区域</a>
+ <header class="mast"><a href="#" class="wordmark">形与光 / Motion lab</a><span>离线可用的交互组件</span></header>
+ <main>
+ <section class="intro"><p>把参数、动作与结果连起来</p><h1>让设计的变化<br><em>看得见，也能操作</em></h1><p>试试换材质、拖动对比、翻转卡片，再向下滚动</p></section>
+ <section id="workbench" class="workbench" aria-labelledby="material-title">
+  <div class="section-head"><h2 id="material-title">材质与深度</h2><p>移动指针看层次，选择材质看结果</p></div>
+  <div class="studio" data-parallax data-material="ice">
+   <div class="back-plane" data-depth="-10"></div><div class="orb" data-depth="30"></div>
+   <div class="ribbons" data-depth="18" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="studio-label" data-depth="8"><strong>Form<br>in light</strong><span>形态、光泽、色彩一起改变</span></div>
+  </div>
+  <div class="control-row" role="group" aria-label="选择材质"><span>表面材质</span><button type="button" data-material-pick="ice" aria-pressed="true" disabled>冰透</button><button type="button" data-material-pick="amber" aria-pressed="false" disabled>暖铜</button><button type="button" data-material-pick="ink" aria-pressed="false" disabled>墨色</button><output id="material-status" aria-live="polite">当前：冰透</output></div>
+ </section>
+ <section class="comparison-section" aria-labelledby="compare-title">
+  <div class="section-head"><h2 id="compare-title">同一内容，前后有区别</h2><p>拖动滑块，或用键盘方向键</p></div>
+  <div class="compare" data-compare style="--compare:60%">
+   <div class="compare-art before"><small>调整前</small><h3>Form in light</h3><div class="sample-shape"></div><p>让形态拥有自己的语言</p></div>
+   <div class="compare-art after"><small>调整后</small><h3>Form<br><em>in light</em></h3><div class="sample-shape"></div><p>让形态拥有自己的语言</p></div>
+   <div class="compare-divider" aria-hidden="true"><span>↔</span></div>
+  </div>
+  <label class="range-label" for="compare-range">前后对比 <output id="compare-status">精修画面显示60%</output></label>
+  <input id="compare-range" data-compare-input type="range" min="0" max="100" value="60" aria-label="调整精修画面显示比例" disabled>
+ </section>
+ <section class="flip-section" aria-labelledby="flip-title"><div class="flip-copy"><p>一个动作，一个结果</p><h2 id="flip-title">从作品<br>进入细节</h2><button type="button" data-flip aria-controls="detail-card" aria-expanded="false" disabled>查看设计细节</button><p id="flip-status" role="status">当前显示作品正面</p></div>
+  <div class="flip-wrap"><div class="flip-card" id="detail-card"><div class="flip-face flip-front"><span>形态研究</span><strong>F</strong><span>点击按钮，查看设计取舍</span></div><div class="flip-face flip-back" aria-hidden="true"><h3>为什么这样设计</h3><dl><dt>构图</dt><dd>大字与实体穿插，保留清楚的阅读顺序</dd><dt>材质</dt><dd>冷色表面与暖色光源相互衬托</dd><dt>反馈</dt><dd>翻转后提供新的信息，并可以返回</dd></dl></div></div></div>
+ </section>
+ <section class="scroll-story" data-scroll-story aria-labelledby="scroll-title"><div class="story-sticky"><div class="section-head"><h2 id="scroll-title">滚动带来新内容</h2><p>向下滚动，或点选章节</p></div><nav class="story-nav" aria-label="展示章节"><button data-scroll-to="0" type="button" aria-current="step" disabled>01 结构</button><button data-scroll-to="1" type="button" disabled>02 材质</button><button data-scroll-to="2" type="button" disabled>03 表达</button></nav>
+  <div class="story-stage"><article data-story-step><span>01 / Structure</span><h3>先让结构成立</h3><div class="grid-art" aria-hidden="true"></div><p>比例、焦点与阅读顺序</p></article><article data-story-step><span>02 / Material</span><h3>再让材质说话</h3><div class="material-art" aria-hidden="true"></div><p>同一形态，新的光泽与触感</p></article><article data-story-step><span>03 / Expression</span><h3>最后给它性格</h3><div class="type-art" aria-hidden="true">Aa</div><p>字形、节奏与记忆点</p></article></div>
+ </div></section>
+ <footer><h2>把机制带走，把造型换成你的主题</h2><p>同目录的 motion-kit.js 和 motion-kit.css 可按需移植</p><a href="#workbench">回到交互区域</a><noscript><p>当前脚本未启用：全部设计内容仍可阅读；启用脚本可操作控件</p></noscript></footer>
+ </main>
+</body>
+</html>

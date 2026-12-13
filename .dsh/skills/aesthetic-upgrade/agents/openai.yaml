@@ -1,0 +1,4 @@
+interface:
+  display_name: "审美外挂"
+  short_description: "为海报、网页和交互设计差异鲜明的方向，完成作品并沿选定风格继续精修"
+  default_prompt: "使用 $aesthetic-upgrade 为我的主题设计有明显差异的海报、网页或交互，并按选定方向继续打磨"

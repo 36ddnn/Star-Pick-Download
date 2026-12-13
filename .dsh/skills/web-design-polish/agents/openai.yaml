@@ -1,0 +1,4 @@
+interface:
+  display_name: "网页设计精修"
+  short_description: "检查页面层级、配色和交互，按需从三十八种动效中选用合适方案"
+  default_prompt: "用 $web-design-polish 把当前网页做得更好看，先找到最值得改的地方，再直接实现并预览。"
