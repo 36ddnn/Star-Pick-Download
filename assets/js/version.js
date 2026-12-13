@@ -40,6 +40,27 @@ window.XS = (function () {
   var memory = {};
   var snapshotPromise = null;
 
+  // 三个来源（Gitee 接口、versions.json 快照、localStorage 缓存）都是外部输入，
+  // 一律先过这三把尺子再进页面，省得把 beta 号、脏缓存、造出来的链接当成真版本。
+  var VERSION_RE = /^\d+(\.\d+){0,2}$/;
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var URL_RE = /^https:\/\/gitee\.com\/[\w.-]+\/[\w.-]+\/releases\/download\/[^\s]+$/;
+
+  function asVersion(value) {
+    var v = String(value || '').replace(/^v/i, '').trim();
+    return VERSION_RE.test(v) ? v : '';
+  }
+
+  function asDate(value) {
+    var d = String(value || '').slice(0, 10);
+    return DATE_RE.test(d) ? d : '';
+  }
+
+  function asUrl(value) {
+    var u = String(value || '');
+    return URL_RE.test(u) ? u : '';
+  }
+
   function storage() {
     try {
       return window.localStorage;
@@ -61,7 +82,28 @@ window.XS = (function () {
     }
     if (!box || !box.at || !box.data) return {};
     if (!ignoreTtl && Date.now() - box.at > CACHE_TTL) return {};
-    return box.data;
+
+    // 缓存里的每个字段都按「外部输入」重新验一遍，验不过的直接丢掉、当作没缓存
+    var clean = {};
+    ['pc', 'android'].forEach(function (key) {
+      var entry = box.data[key];
+      if (!entry) return;
+      var version = asVersion(entry.version);
+      if (!version) return;
+      var repo = REPOS[key];
+      clean[key] = {
+        platform: key,
+        live: true,
+        source: 'cache',
+        version: version,
+        published: asDate(entry.published),
+        fileName: typeof entry.fileName === 'string' && entry.fileName ? entry.fileName : repo.file(version),
+        url: asUrl(entry.url) || directUrl(key, version),
+        altName: entry.altName || '',
+        altUrl: asUrl(entry.altUrl)
+      };
+    });
+    return clean;
   }
 
   function writeCache(data) {
@@ -115,7 +157,7 @@ window.XS = (function () {
 
   function fromSnapshot(key, item) {
     var repo = REPOS[key];
-    var version = String(item.version || '').replace(/^v/i, '');
+    var version = asVersion(item.version);
     if (!version) return null;
     var altName = repo.altFile ? repo.altFile(version) : '';
     return {
@@ -123,7 +165,7 @@ window.XS = (function () {
       live: true,
       source: 'snapshot',
       version: version,
-      published: item.published || repo.fallbackDate,
+      published: asDate(item.published),
       fileName: repo.file(version),
       url: directUrl(key, version),
       altName: altName,
@@ -133,8 +175,8 @@ window.XS = (function () {
 
   function parse(key, release) {
     var repo = REPOS[key];
-    var tag = (release.tag_name || '').replace(/^v/i, '');
-    if (!tag) throw new Error('release 缺 tag_name');
+    var tag = asVersion(release.tag_name);
+    if (!tag) throw new Error('发行版的 tag 不像版本号：' + release.tag_name);
     var assets = release.assets || [];
     var hit = null;
     var alt = null;
@@ -143,20 +185,21 @@ window.XS = (function () {
       if (!hit && repo.match.test(name)) { hit = assets[i]; continue; }
       if (!alt && repo.altMatch && repo.altMatch.test(name)) alt = assets[i];
     }
-    var altName = alt ? alt.name : (repo.altFile ? repo.altFile(tag) : '');
+    // 没有对得上号的安装包就不再按约定「造」文件名：造出来的地址十有八九是 404，
+    // 交给上层回落到快照或内置版本，页面上会如实说没读到最新版本。
+    var url = hit ? asUrl(hit.browser_download_url) : '';
+    if (!url) throw new Error('发行版里没有可用的安装包资产');
+    var altName = alt && asUrl(alt.browser_download_url) ? alt.name : '';
     return {
       platform: key,
       live: true,
       source: 'api',
       version: tag,
-      published: (release.created_at || '').slice(0, 10) || repo.fallbackDate,
-      fileName: hit ? hit.name : repo.file(tag),
-      url: hit && hit.browser_download_url ? hit.browser_download_url : directUrl(key, tag),
+      published: asDate(release.created_at),
+      fileName: hit.name,
+      url: url,
       altName: altName,
-      altUrl: altName
-        ? (alt && alt.browser_download_url ? alt.browser_download_url
-          : altDirectUrl(key, tag, altName))
-        : ''
+      altUrl: altName ? asUrl(alt.browser_download_url) : ''
     };
   }
 
@@ -222,7 +265,10 @@ window.XS = (function () {
 
   function detectPlatform() {
     var ua = navigator.userAgent || '';
-    if (/Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(ua)) return 'android';
+    if (/Android|iPhone|iPod|iPad|HarmonyOS|OpenHarmony|ArkWeb|Mobile/i.test(ua)) return 'android';
+    // iPadOS 13 起默认发桌面 UA（Macintosh + Safari），只能靠触点数认出来
+    var touch = typeof navigator.maxTouchPoints === 'number' ? navigator.maxTouchPoints : 0;
+    if (/Macintosh/i.test(ua) && touch > 1) return 'android';
     return 'pc';
   }
 

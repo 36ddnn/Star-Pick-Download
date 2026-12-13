@@ -170,7 +170,10 @@
             fill(el, 'v' + item.version);
           });
           document.querySelectorAll('[data-ver-date="' + key + '"]').forEach(function (el) {
-            fill(el, item.published);
+            fill(el, item.published || '');
+          });
+          document.querySelectorAll('[data-date="' + key + '"]').forEach(function (el) {
+            el.hidden = !item.published;
           });
           document.querySelectorAll('[data-ver-file="' + key + '"]').forEach(function (el) {
             fill(el, item.fileName);

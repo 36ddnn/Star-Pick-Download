@@ -44,7 +44,9 @@
     var copy = card.querySelector('[data-t-copy]');
     var alt = card.querySelector('[data-t-alt]');
     if (ver) { ver.textContent = 'v' + info.version; clearSkeleton(ver); }
-    if (date) { date.textContent = info.published; clearSkeleton(date); }
+    if (date) { date.textContent = info.published || ''; clearSkeleton(date); }
+    var dateBox = card.querySelector('[data-date]');
+    if (dateBox) dateBox.hidden = !info.published;
     if (file) file.textContent = info.url;
     if (link) link.setAttribute('href', info.url);
     if (copy) copy.setAttribute('data-copy', info.url);
@@ -57,7 +59,6 @@
         alt.hidden = true;
       }
     }
-    card.setAttribute('data-live', info.live ? '1' : '0');
   }
 
   function startCountdown(key, info) {
