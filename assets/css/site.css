@@ -34,6 +34,13 @@
   --sans: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wrap: 1120px;
   --pad: var(--s6);
+
+  /* 动效：按钮走弹簧（带回弹），卡片走缓出（不弹） */
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+  --dur-spring: 420ms;
+  --dur-press: 220ms;
+  --dur-out: 380ms;
 }
 
 * { box-sizing: border-box; }
@@ -84,6 +91,33 @@ code {
   box-shadow: var(--highlight), var(--shadow);
 }
 
+/* 卡片：缓出，不弹 */
+.dl__card,
+.spec-card,
+.ticket,
+.frame img,
+.phone__screen {
+  transform: translateY(0);
+  transition:
+    transform var(--dur-out) var(--ease-out),
+    box-shadow var(--dur-out) var(--ease-out),
+    border-color var(--dur-out) var(--ease-out);
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* backwards 而非 both：动画结束就交还样式，不压住悬停的位移 */
+.dl__card,
+.spec-card,
+.ticket {
+  animation: card-in .52s var(--ease-out) backwards;
+}
+.dl > :nth-child(2),
+.duo > :nth-child(2) .spec-card { animation-delay: .07s; }
+
 /* ---------- 顶栏 ---------- */
 
 .top {
@@ -119,7 +153,7 @@ code {
   font-size: var(--fs-xs);
   color: var(--muted);
   padding-block: var(--s1);
-  transition: color .18s ease;
+  transition: color .18s var(--ease-out);
 }
 .nav a:hover { color: var(--text); }
 .nav a[aria-current="page"] { color: var(--accent); border-bottom: 1px solid var(--accent); }
@@ -143,15 +177,47 @@ code {
   backdrop-filter: blur(18px) saturate(170%);
   -webkit-backdrop-filter: blur(18px) saturate(170%);
   box-shadow: var(--highlight), 0 6px 18px rgba(23, 28, 38, .1);
-  transition: background .18s ease, box-shadow .18s ease;
+  transform: translateY(0) scale(1);
+  will-change: transform;
+  transition:
+    transform var(--dur-spring) var(--ease-spring),
+    background-color .18s var(--ease-out),
+    border-color .18s var(--ease-out),
+    box-shadow var(--dur-spring) var(--ease-spring);
 }
-.btn:hover { background: rgba(255, 255, 255, .88); }
+.btn:active {
+  transform: translateY(0) scale(.97);
+  box-shadow: var(--highlight), 0 4px 12px rgba(23, 28, 38, .12);
+  transition:
+    transform var(--dur-press) var(--ease-spring),
+    box-shadow var(--dur-press) var(--ease-spring),
+    background-color .12s var(--ease-out);
+}
 .btn--ghost {
   background: rgba(255, 255, 255, .4);
   box-shadow: var(--highlight);
 }
-.btn--ghost:hover { background: rgba(255, 255, 255, .66); }
 .btn--sm { height: 36px; padding-inline: var(--s4); }
+
+/* 指针设备才有悬停回弹，触屏按下走 :active */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: rgba(255, 255, 255, .88);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: var(--highlight), 0 10px 26px rgba(23, 28, 38, .14);
+  }
+  .btn--ghost:hover { background: rgba(255, 255, 255, .66); }
+
+  .dl__card:hover,
+  .spec-card:hover,
+  .ticket:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--highlight), 0 16px 40px rgba(23, 28, 38, .14);
+    border-color: rgba(255, 255, 255, .8);
+  }
+  .frame img:hover,
+  .phone__screen:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .8); }
+}
 
 /* ---------- 首屏 ---------- */
 
@@ -421,7 +487,7 @@ code {
   width: 0;
   height: 100%;
   background: var(--accent);
-  transition: width .5s ease;
+  transition: width .5s var(--ease-out);
 }
 .status__cancel { color: var(--accent); border-bottom: 1px solid var(--accent); cursor: pointer; }
 
