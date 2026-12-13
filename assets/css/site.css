@@ -5,7 +5,6 @@
 :root {
   --bg: #f5f5f5;
   --glass: rgba(255, 255, 255, .54);
-  --glass-lift: rgba(255, 255, 255, .56);
   --stroke: rgba(255, 255, 255, .64);
   --highlight: inset 0 1px 0 rgba(255, 255, 255, .82);
   --shadow: 0 12px 32px rgba(23, 28, 38, .12);
@@ -508,7 +507,6 @@ html.is-pc .foot__swap { display: block; }
 .index__row:last-child { border-bottom: 1px solid var(--line); }
 .index__no { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
 .index__name { font-size: var(--fs-sm); }
-.index__desc { color: var(--muted); font-size: var(--fs-sm); max-width: 54ch; }
 
 /* 截图 */
 .gallery {
@@ -761,8 +759,7 @@ html.is-pc .foot__swap { display: block; }
   .shot-pc img { width: min(64%, 240px); margin-inline: auto; }
   .nav { display: none; }
   .index__row { grid-template-columns: 32px 1fr; }
-  .index__desc { grid-column: 2; }
-  .phones { grid-template-columns: 1fr; }
+    .phones { grid-template-columns: 1fr; }
   .plat .glass.spec-card { margin-inline: 0; }
 }
 
