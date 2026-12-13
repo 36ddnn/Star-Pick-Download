@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星拾更新日志 · 桌面端 1.0.4 / 手机端 1.4.1</title>
+<meta name="description" content="星拾的版本记录：桌面端 1.0.4 与手机端 1.4.1 的更新点、修复项与安装说明，版本号从 Gitee 发行版实时读取。">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add(\'js\');</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-trim.png" alt="星拾">
+      <span>星拾</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html#devices">双端</a>
+      <a href="index.html#features">功能</a>
+      <a href="index.html#shots">界面</a>
+      <a href="download.html">下载</a>
+      <a href="changelog.html" aria-current="page">更新日志</a>
+    </nav>
+    <a class="btn btn--sm" href="download.html">下载最新版</a>
+  </div>
+</header>
+
+<main class="dload">
+  <div class="wrap">
+
+    <div class="dload__head">
+      <div>
+        <p class="eyebrow"><i></i>Changelog</p>
+        <h1>每个版本改了什么，<br>写在这里。</h1>
+        <p class="hero__lead">两个平台各自发版，版本号不互相同步。下面两条是最新一版，版本号与发布日实时取自 Gitee 发行版；更早的版本在仓库的发行版页里。</p>
+      </div>
+      <div class="status">
+        <div class="status__row">桌面端最新 <strong data-ver="pc">v1.0.4</strong></div>
+        <div class="status__row">手机端最新 <strong data-ver="android">v1.4.1</strong></div>
+        <div class="status__row">安装包请到 <a href="download.html" style="border-bottom:1px solid var(--line);color:var(--ink)">下载页</a> 取</div>
+      </div>
+    </div>
+
+    <div class="log" style="margin-top: clamp(32px, 4vw, 56px)">
+
+      <article class="release" id="pc">
+        <div class="release__side">
+          <h2>桌面端</h2>
+          <div class="ver" data-ver="pc">v1.0.4</div>
+          <div class="date" data-ver-date="pc">2026-12-14</div>
+          <div class="meta-strip">
+            <span class="chip">Windows 10 / 11</span>
+            <span class="chip">安装包约 1.1 MB</span>
+          </div>
+        </div>
+        <div class="release__body">
+          <h3>本版更新</h3>
+          <ul>
+            <li>网易云热评卡片改堆叠样式，每张新卡在 3–12 秒内随机翻进来，最多叠四层，只在音乐页左上角显示。</li>
+            <li>卡片右下角显示点赞数，头像取不到时改用星拾图标。</li>
+            <li>播放设置里网易云乐评挪到封面设置下面。</li>
+          </ul>
+          <h3>安装</h3>
+          <ul>
+            <li>下载 <code>xingshiPC-1.0.4-setup.exe</code> 直接运行；个别机器提示「未知发布者」，选「仍要运行」。</li>
+            <li>不想安装就下 <code>xingshiPC-1.0.4-portable.zip</code>，解压后双击 exe。</li>
+            <li>静默安装：<code>xingshiPC-1.0.4-setup.exe /S /D=D:\XingshiPC /AUTOSTART=1</code></li>
+          </ul>
+          <h3>发行版</h3>
+          <ul>
+            <li><a href="https://gitee.com/dingyiyun/star-pick-pc/releases" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">gitee.com/dingyiyun/star-pick-pc/releases</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="release" id="android">
+        <div class="release__side">
+          <h2>手机端</h2>
+          <div class="ver" data-ver="android">v1.4.1</div>
+          <div class="date" data-ver-date="android">2026-12-14</div>
+          <div class="meta-strip">
+            <span class="chip">Android 7.0+</span>
+            <span class="chip">APK 约 1.9 MB</span>
+          </div>
+        </div>
+        <div class="release__body">
+          <h3>新增</h3>
+          <ul>
+            <li>「宝贝回家」公益寻亲版块上线：解析页底部随机展示一条走失 / 寻亲信息，整张卡片可点开原始寻亲页。</li>
+            <li>解析页新增「字幕解析」模式：自己填 API Key 即可提取视频字幕，按句分段、可一键或分段复制。</li>
+            <li>在线搜索一次 30 首，底部「查看更多」继续翻；搜索结果与在线歌单详情页都能「全部播放」。</li>
+          </ul>
+          <h3>优化</h3>
+          <ul>
+            <li>网易云乐评只在播放页出现，改成深色卡片，每 3 到 12 秒翻一张、最多叠三张。</li>
+            <li>没有封面或歌词的歌会自动去平台补齐，找不到隔 10 分钟再试。</li>
+          </ul>
+          <h3>修复</h3>
+          <ul>
+            <li>繁体界面反复闪烁、歌词页播放按钮点不动、在线歌单详情为空、歌单超 40 首丢歌、平台与播放来源选择重启丢失。</li>
+          </ul>
+          <h3>安装</h3>
+          <ul>
+            <li>手机直接安装 <code>xingshiqutu-1.4.1.apk</code>，允许「安装未知来源应用」。</li>
+            <li>设备已连 adb 时：<code>adb install -r xingshiqutu-1.4.1.apk</code></li>
+          </ul>
+          <h3>发行版</h3>
+          <ul>
+            <li><a href="https://gitee.com/dingyiyun/Star-Pick/releases" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">gitee.com/dingyiyun/Star-Pick/releases</a></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="note">
+      <b>版本节奏：</b>两端各自构建、各自发版。桌面端改完 <code>web/</code> 要重新构建 exe，手机端要重新打 APK，已经装好的旧包不会自己变，所以页面上的直链始终指向仓库里的最新发行包。<br>
+      <b>更新机制：</b>两端启动时都会读 <code>latest.json</code>，比版本号、校验体积与 SHA-256 之后才更新。
+    </p>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__brand">
+      <div>
+        <strong>星拾</strong>
+        <span>短视频解析 · 本地播放器 · 无忧易连</span>
+      </div>
+    </div>
+    <nav class="foot__links" aria-label="相关链接">
+      <a href="https://gitee.com/dingyiyun/star-pick-pc" target="_blank" rel="noopener">桌面端仓库</a>
+      <a href="https://gitee.com/dingyiyun/Star-Pick" target="_blank" rel="noopener">手机端仓库</a>
+      <a href="https://gitee.com/dingyiyun/Star-Pick/issues" target="_blank" rel="noopener">反馈 Issue</a>
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+    </nav>
+    <p class="foot__legal">© <span data-year>2026</span> 无忧易连。软件未附带开源许可证，默认保留所有权利。</p>
+  </div>
+</footer>
+
+<script src="assets/js/version.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

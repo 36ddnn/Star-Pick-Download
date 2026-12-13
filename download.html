@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载星拾 · 自动跳转最新安装包</title>
+<meta name="description" content="按设备自动跳转到星拾最新版本安装包直链：桌面端读 star-pick-pc 仓库的发行标签，手机端读 Star-Pick 仓库的发行标签，组合出 Gitee 直链后开始下载。">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add(\'js\');</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-trim.png" alt="星拾">
+      <span>星拾</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html#devices">双端</a>
+      <a href="index.html#features">功能</a>
+      <a href="index.html#shots">界面</a>
+      <a href="download.html" aria-current="page">下载</a>
+      <a href="changelog.html">更新日志</a>
+    </nav>
+    <a class="btn btn--sm" href="index.html">返回首页</a>
+  </div>
+</header>
+
+<main class="dload">
+  <div class="wrap">
+
+    <div class="dload__head">
+      <div>
+        <p class="eyebrow"><i></i>Latest build</p>
+        <h1>按你的设备，<br>直接拿最新那个包。</h1>
+        <p class="hero__lead">打开这个页面时，它先去仓库读最新发行版标签，再按「仓库地址 + 标签 + 文件名」拼出安装包直链，然后开始下载。标签变了，链接跟着变，不会停在旧版本上。</p>
+      </div>
+
+      <div class="status" data-state>
+        <div class="status__row">
+          <span class="pulse" aria-hidden="true"></span>
+          <span data-status-text>正在读取 Gitee 仓库的最新发行版 …</span>
+        </div>
+        <div class="status__row">最新版本 <strong data-status-ver>—</strong></div>
+        <div class="status__row">当前设备 <strong data-want>桌面端</strong></div>
+        <div class="status__bar" aria-hidden="true"><i data-status-bar></i></div>
+        <div class="status__row"><a href="#" data-cancel style="color:var(--muted);font-size:13px;border-bottom:1px solid var(--line)">取消自动跳转</a></div>
+      </div>
+    </div>
+
+    <p class="note" data-tip hidden>没读到仓库版本，页面用的是内置版本号。链接仍然指向该版本的发行包；如果下载 404，说明仓库已经发了新版本，到 <a href="https://gitee.com/dingyiyun/Star-Pick/releases" target="_blank" rel="noopener">Gitee 发行版页</a> 手动取最新的即可。</p>
+
+    <div class="dload__grid">
+
+      <article class="ticket" data-ticket="pc">
+        <div class="ticket__top">
+          <h2>桌面端 · Windows</h2>
+          <span>Installer</span>
+        </div>
+        <div class="ticket__ver"><strong data-t-ver>v1.0.4</strong><em>发布于 <span data-t-date>2026-12-14</span></em></div>
+        <div class="ticket__file" data-t-file>https://gitee.com/dingyiyun/star-pick-pc/releases/download/v1.0.4/xingshiPC-1.0.4-setup.exe</div>
+        <div class="ticket__actions">
+          <a class="btn" href="https://gitee.com/dingyiyun/star-pick-pc/releases/download/v1.0.4/xingshiPC-1.0.4-setup.exe" data-t-link>下载安装版</a>
+          <button class="btn btn--ghost" type="button" data-t-copy data-copy="">复制直链</button>
+          <a class="btn btn--ghost" href="#" data-t-alt hidden>下载绿色版</a>
+        </div>
+        <p class="dl__alt">安装版约 1.1 MB；绿色版是 Zip，解压双击 exe 就能跑。也可以在 <a href="https://gitee.com/dingyiyun/star-pick-pc/releases" target="_blank" rel="noopener">Gitee 发行版页</a> 自己挑。</p>
+      </article>
+
+      <article class="ticket" data-ticket="android">
+        <div class="ticket__top">
+          <h2>手机端 · Android</h2>
+          <span>APK</span>
+        </div>
+        <div class="ticket__ver"><strong data-t-ver>v1.4.1</strong><em>发布于 <span data-t-date>2026-12-14</span></em></div>
+        <div class="ticket__file" data-t-file>https://gitee.com/dingyiyun/Star-Pick/releases/download/v1.4.1/xingshiqutu-1.4.1.apk</div>
+        <div class="ticket__actions">
+          <a class="btn" href="https://gitee.com/dingyiyun/Star-Pick/releases/download/v1.4.1/xingshiqutu-1.4.1.apk" data-t-link>下载 APK</a>
+          <button class="btn btn--ghost" type="button" data-t-copy data-copy="">复制直链</button>
+        </div>
+        <p class="dl__alt">安装包约 1.9 MB，Android 7.0 及以上。手机浏览器打开时若提示「未知来源」，允许安装即可；装完的作品保存在相册 <code>DCIM/星拾取图</code>。</p>
+      </article>
+
+    </div>
+
+    <p class="note">
+      <b>为什么要先读仓库：</b>文件名里带版本号，仓库一发新版，旧的直链就失效。这个页面每次打开都重新问一次仓库，再拼新链接，所以不用跟着改页面。<br>
+      <b>如果浏览器没有开始下载：</b>点上面的「下载安装版」或「下载 APK」。Gitee 的下载链只认浏览器访问，用下载工具直接抓会被拦，这时用浏览器打开即可。<br>
+      <b>固定版本备份：</b>桌面端 <a href="https://gitee.com/dingyiyun/star-pick-pc/raw/master/xingshiPC-1.0.4-setup.exe">xingshiPC-1.0.4-setup.exe</a>　·　手机端 <a href="https://gitee.com/dingyiyun/Star-Pick/raw/master/xingshiqutu-1.4.1.apk">xingshiqutu-1.4.1.apk</a>（这两个地址不会跟着版本走）
+    </p>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__brand">
+      <div>
+        <strong>星拾</strong>
+        <span>短视频解析 · 本地播放器 · 无忧易连</span>
+      </div>
+    </div>
+    <nav class="foot__links" aria-label="相关链接">
+      <a href="https://gitee.com/dingyiyun/star-pick-pc" target="_blank" rel="noopener">桌面端仓库</a>
+      <a href="https://gitee.com/dingyiyun/Star-Pick" target="_blank" rel="noopener">手机端仓库</a>
+      <a href="https://gitee.com/dingyiyun/Star-Pick/issues" target="_blank" rel="noopener">反馈 Issue</a>
+      <a href="index.html">首页</a>
+      <a href="changelog.html">更新日志</a>
+    </nav>
+    <p class="foot__legal">© <span data-year>2026</span> 无忧易连。软件未附带开源许可证，默认保留所有权利。</p>
+  </div>
+</footer>
+
+<script src="assets/js/version.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/download.js"></script>
+</body>
+</html>
