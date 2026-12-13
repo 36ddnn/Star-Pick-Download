@@ -19,7 +19,7 @@
       <span>星拾</span>
     </a>
     <nav class="nav" aria-label="主导航">
-      <a href="#devices">双端</a>
+      <a href="#devices">安装包</a>
       <a href="#features">功能</a>
       <a href="#shots">界面</a>
       <a href="#download">下载</a>
@@ -37,8 +37,8 @@
         <h1 data-lines>短视频解析，<br>外加一台能听歌的<span class="nw">本地播放器。</span></h1>
         <p class="hero__lead">贴一条分享链接，拿到去水印的视频、图集与实况；侧栏进音乐，本地歌曲、在线搜索与歌词都在同一个壳里。桌面端与手机端同一套界面，改一处两端一起变。</p>
         <div class="hero__actions">
-          <a class="btn" href="download.html?platform=pc">下载桌面端</a>
-          <a class="btn btn--ghost" href="download.html?platform=android">下载手机端</a>
+          <a class="btn" data-only="pc" href="download.html?platform=pc">下载桌面端</a>
+          <a class="btn btn--ghost" data-only="android" href="download.html?platform=android">下载手机端</a>
         </div>
       </div>
 
@@ -63,10 +63,10 @@
 
   <section class="section" id="devices">
     <div class="wrap">
-      <h2>两端各一个安装包</h2>
+      <h2>你的安装包</h2>
 
       <div class="duo">
-        <article class="plat plat--pc">
+        <article class="plat plat--pc" data-only="pc">
           <figure class="plat__figure">
             <img src="assets/img/pc-material.jpg" alt="星拾桌面端素材库页面：热门素材瀑布流与分类筛选" loading="lazy" width="1440" height="891">
           </figure>
@@ -79,13 +79,13 @@
               <dt>安装包</dt><dd>安装版约 1.1 MB，另有绿色 Zip</dd>
             </dl>
             <div class="plat__foot">
-              <a class="btn btn--sm" href="download.html?platform=pc">下载桌面端</a>
+              <a class="btn btn--sm" data-only="pc" href="download.html?platform=pc">下载桌面端</a>
               <a class="btn btn--sm btn--ghost" href="changelog.html#pc">更新日志</a>
             </div>
           </div>
         </article>
 
-        <article class="plat plat--android">
+        <article class="plat plat--android" data-only="android">
           <figure class="plat__figure">
             <img src="assets/img/m-parse.jpg" alt="星拾手机端首页：短视频解析输入框与宝贝回家版块" loading="lazy" width="720" height="1560">
           </figure>
@@ -98,7 +98,7 @@
               <dt>安装包</dt><dd>APK 约 1.9 MB</dd>
             </dl>
             <div class="plat__foot">
-              <a class="btn btn--sm" href="download.html?platform=android">下载手机端</a>
+              <a class="btn btn--sm" data-only="android" href="download.html?platform=android">下载手机端</a>
               <a class="btn btn--sm btn--ghost" href="changelog.html#android">更新日志</a>
             </div>
           </div>
@@ -193,13 +193,13 @@
       <h2>下载最新版</h2>
 
       <div class="dl">
-        <article class="glass dl__card">
+        <article class="glass dl__card" data-only="pc">
           <h3>Windows 桌面端</h3>
           <div class="dl__ver"><strong class="is-loading" data-ver="pc">v1.0.4</strong><span>发布于 <span class="is-loading" data-ver-date="pc">2026-12-14</span></span></div>
           <a class="btn" href="download.html?platform=pc">前往下载</a>
         </article>
 
-        <article class="glass dl__card">
+        <article class="glass dl__card" data-only="android">
           <h3>Android 手机端</h3>
           <div class="dl__ver"><strong class="is-loading" data-ver="android">v1.4.1</strong><span>发布于 <span class="is-loading" data-ver-date="android">2026-12-14</span></span></div>
           <a class="btn" href="download.html?platform=android">前往下载</a>

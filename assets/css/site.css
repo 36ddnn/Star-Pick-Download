@@ -300,6 +300,41 @@ code {
 }
 .stage__spec b { color: var(--text); font-weight: 600; margin-left: var(--s1); }
 
+/* ---------- 按设备只留一侧下载入口 ---------- */
+/* <html> 上没有 is-pc / is-android 时（脚本未跑）两侧都显示，不会把入口藏没。 */
+html.is-pc [data-only="android"],
+html.is-android [data-only="pc"] { display: none; }
+
+/* 只剩手机端一张卡时，窄屏下把竖版截图放大，别缩在中间 */
+@media (max-width: 620px) {
+  .plat--android .plat__figure { height: auto; }
+  .plat--android .plat__figure img { width: min(64%, 240px); height: auto; }
+}
+
+@media (min-width: 981px) {
+  /* 只剩一张卡时，双端区块改成「图左 / 规格右」，仍然占满整行栅格。
+     只对留下的那张卡生效——否则 display:grid 会盖掉隐藏规则。 */
+  html.is-pc .duo,
+  html.is-android .duo { grid-template-columns: 1fr; }
+  html.is-pc .duo .plat[data-only="pc"],
+  html.is-android .duo .plat[data-only="android"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: center;
+    gap: var(--gutter);
+  }
+  html.is-pc .duo .plat[data-only="pc"] .plat__figure,
+  html.is-android .duo .plat[data-only="android"] .plat__figure {
+    height: 100%;
+    min-height: 320px;
+  }
+  html.is-pc .duo .plat[data-only="pc"] .glass.spec-card,
+  html.is-android .duo .plat[data-only="android"] .glass.spec-card {
+    position: static;
+    margin: 0;
+  }
+}
+
 /* ---------- 骨架占位 ---------- */
 /* 版本号、发布日来自仓库接口，读不到之前先占一块灰条，避免数字跳字与布局抖动。
    文本仍然留在 DOM 里（只是透明），脚本填完值后摘掉 is-loading。 */

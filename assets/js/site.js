@@ -3,6 +3,14 @@
 (function () {
   'use strict';
 
+  function detectPlatform() {
+    var asked = new URLSearchParams(window.location.search).get('platform');
+    if (asked === 'pc' || asked === 'android') return asked;
+    if (window.XS && window.XS.detectPlatform) return window.XS.detectPlatform();
+    var ua = navigator.userAgent || '';
+    return /Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(ua) ? 'android' : 'pc';
+  }
+
   function fill(el, text) {
     el.textContent = text;
     el.classList.remove('is-loading');
@@ -72,6 +80,12 @@
 
     el.classList.add('is-armed');
   }
+
+  // 按访问设备只留一侧下载入口：<html> 上打 is-pc / is-android，CSS 负责隐藏另一侧。
+  // 放在顶层同步执行，避免先把两侧入口都画出来再藏掉。
+  document.documentElement.classList.add(
+    detectPlatform() === 'android' ? 'is-android' : 'is-pc'
+  );
 
   ready(function () {
     // 大标题按行升起：只在允许动效时拆行
