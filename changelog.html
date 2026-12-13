@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="assets/img/logo.png">
 <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.classList.add(\'js\');</script>
 </head>
 <body>
 
@@ -33,29 +32,21 @@
   <div class="wrap">
 
     <div class="dload__head">
-      <div>
-        <p class="eyebrow"><i></i>Changelog</p>
-        <h1>每个版本改了什么，<br>写在这里。</h1>
-        <p class="hero__lead">两个平台各自发版，版本号不互相同步。下面两条是最新一版，版本号与发布日实时取自 Gitee 发行版；更早的版本在仓库的发行版页里。</p>
-      </div>
+      <h1>每个版本改了什么，<br>写在这里。</h1>
       <div class="status">
-        <div class="status__row">桌面端最新 <strong data-ver="pc">v1.0.4</strong></div>
-        <div class="status__row">手机端最新 <strong data-ver="android">v1.4.1</strong></div>
-        <div class="status__row">安装包请到 <a href="download.html" style="border-bottom:1px solid var(--line);color:var(--ink)">下载页</a> 取</div>
+        <div class="status__row">桌面端 <strong data-ver="pc">v1.0.4</strong></div>
+        <div class="status__row">手机端 <strong data-ver="android">v1.4.1</strong></div>
+        <div class="status__row"><a class="status__cancel" href="download.html">去下载</a></div>
       </div>
     </div>
 
-    <div class="log" style="margin-top: clamp(32px, 4vw, 56px)">
+    <div class="log">
 
       <article class="release" id="pc">
         <div class="release__side">
           <h2>桌面端</h2>
           <div class="ver" data-ver="pc">v1.0.4</div>
           <div class="date" data-ver-date="pc">2026-12-14</div>
-          <div class="meta-strip">
-            <span class="chip">Windows 10 / 11</span>
-            <span class="chip">安装包约 1.1 MB</span>
-          </div>
         </div>
         <div class="release__body">
           <h3>本版更新</h3>
@@ -72,7 +63,7 @@
           </ul>
           <h3>发行版</h3>
           <ul>
-            <li><a href="https://gitee.com/dingyiyun/star-pick-pc/releases" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">gitee.com/dingyiyun/star-pick-pc/releases</a></li>
+            <li><a href="https://gitee.com/dingyiyun/star-pick-pc/releases" target="_blank" rel="noopener">gitee.com/dingyiyun/star-pick-pc/releases</a></li>
           </ul>
         </div>
       </article>
@@ -82,10 +73,6 @@
           <h2>手机端</h2>
           <div class="ver" data-ver="android">v1.4.1</div>
           <div class="date" data-ver-date="android">2026-12-14</div>
-          <div class="meta-strip">
-            <span class="chip">Android 7.0+</span>
-            <span class="chip">APK 约 1.9 MB</span>
-          </div>
         </div>
         <div class="release__body">
           <h3>新增</h3>
@@ -110,17 +97,12 @@
           </ul>
           <h3>发行版</h3>
           <ul>
-            <li><a href="https://gitee.com/dingyiyun/Star-Pick/releases" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">gitee.com/dingyiyun/Star-Pick/releases</a></li>
+            <li><a href="https://gitee.com/dingyiyun/Star-Pick/releases" target="_blank" rel="noopener">gitee.com/dingyiyun/Star-Pick/releases</a></li>
           </ul>
         </div>
       </article>
 
     </div>
-
-    <p class="note">
-      <b>版本节奏：</b>两端各自构建、各自发版。桌面端改完 <code>web/</code> 要重新构建 exe，手机端要重新打 APK，已经装好的旧包不会自己变，所以页面上的直链始终指向仓库里的最新发行包。<br>
-      <b>更新机制：</b>两端启动时都会读 <code>latest.json</code>，比版本号、校验体积与 SHA-256 之后才更新。
-    </p>
 
   </div>
 </main>
@@ -128,10 +110,8 @@
 <footer class="foot">
   <div class="wrap foot__inner">
     <div class="foot__brand">
-      <div>
-        <strong>星拾</strong>
-        <span>短视频解析 · 本地播放器 · 无忧易连</span>
-      </div>
+      <strong>星拾</strong>
+      <span class="foot__tagline">短视频解析 · 本地播放器 · 无忧易连</span>
     </div>
     <nav class="foot__links" aria-label="相关链接">
       <a href="https://gitee.com/dingyiyun/star-pick-pc" target="_blank" rel="noopener">桌面端仓库</a>

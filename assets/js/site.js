@@ -1,9 +1,7 @@
-/* 星拾官网 · 页面通用行为：淡入、版本号填充、复制、当前年份。 */
+/* 星拾官网 · 页面通用行为：版本号填充、复制直链、当前年份。 */
 
 (function () {
   'use strict';
-
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
@@ -11,22 +9,6 @@
   }
 
   ready(function () {
-    // 淡入
-    var targets = document.querySelectorAll('.reveal');
-    if (!reduce && 'IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      targets.forEach(function (el) { io.observe(el); });
-    } else {
-      targets.forEach(function (el) { el.classList.add('is-in'); });
-    }
-
     // 年份
     document.querySelectorAll('[data-year]').forEach(function (el) {
       el.textContent = String(new Date().getFullYear());

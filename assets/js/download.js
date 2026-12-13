@@ -8,7 +8,6 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var el = {
-    status: document.querySelector('[data-status]'),
     statusText: document.querySelector('[data-status-text]'),
     statusVer: document.querySelector('[data-status-ver]'),
     bar: document.querySelector('[data-status-bar]'),
@@ -21,17 +20,11 @@
 
   function setStatus(text, detail) {
     if (el.statusText) el.statusText.textContent = text;
-    if (el.statusVer && detail !== undefined) el.statusVer.textContent = detail;
+    if (el.statusVer && detail) el.statusVer.textContent = detail;
   }
 
   function setBar(percent) {
     if (el.bar) el.bar.style.width = Math.max(0, Math.min(100, percent)) + '%';
-  }
-
-  function fmtSize(bytes) {
-    if (!bytes) return '';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
-    return (bytes / 1024 / 1024).toFixed(2) + ' MB';
   }
 
   function ticket(key, info) {

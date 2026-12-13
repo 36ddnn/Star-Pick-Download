@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#f7f6f2">
 <link rel="icon" href="assets/img/logo.png">
 <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.classList.add(\'js\');</script>
 </head>
 <body>
 
@@ -34,13 +33,12 @@
   <section class="hero">
     <div class="wrap hero__grid">
       <div>
-        <p class="eyebrow"><i></i>Windows · Android 双端</p>
         <h1>短视频解析，<br>外加一台能听歌的<em>本地播放器</em>。</h1>
         <p class="hero__lead">贴一条分享链接，拿到去水印的视频、图集与实况；侧栏进音乐，本地歌曲、在线搜索与歌词都在同一个壳里。桌面端与手机端同一套界面，改一处两端一起变。</p>
         <ul class="hero__meta">
-          <li class="chip"><span class="dot"></span>Windows 10 / 11 <b data-ver="pc">v1.0.4</b></li>
-          <li class="chip"><span class="dot"></span>Android 7.0+ <b data-ver="android">v1.4.1</b></li>
-          <li class="chip">安装包 1.1 MB / 1.9 MB</li>
+          <li>Windows 10 / 11 <b data-ver="pc">v1.0.4</b></li>
+          <li>Android 7.0+ <b data-ver="android">v1.4.1</b></li>
+          <li>安装包 1.1 MB / 1.9 MB</li>
         </ul>
         <div class="hero__actions">
           <a class="btn" href="download.html?platform=pc">下载桌面端</a>
@@ -62,58 +60,40 @@
 
   <section class="section" id="devices">
     <div class="wrap">
-      <div class="sec__head">
-        <div>
-          <p class="eyebrow"><i></i>Two builds</p>
-          <h2>两端各一个安装包</h2>
-        </div>
-        <p class="sec__note">桌面端外壳是 C# WinForms 加 WebView2，手机端是 Java 单 Activity 加 WebView；界面层都是同一份原生 HTML / CSS / JavaScript，不套框架也不走打包器。</p>
-      </div>
+      <h2>两端各一个安装包</h2>
 
       <div class="duo">
-        <article class="plat plat--pc reveal">
-          <div class="plat__figure">
+        <article class="plat plat--pc">
+          <figure class="plat__figure">
             <img src="assets/img/pc-music.jpg" alt="星拾桌面端音乐播放页：大封面、逐行歌词与播放控制" loading="lazy" width="1440" height="880">
-          </div>
-          <div class="plat__body">
-            <div class="plat__title">
-              <h3>桌面端 · Star Pick PC</h3>
-              <small>Windows</small>
-            </div>
-            <dl class="spec">
-              <dt>最新版本</dt><dd data-ver="pc">v1.0.4</dd>
-              <dt>发布日</dt><dd data-ver-date="pc">2026-12-14</dd>
-              <dt>系统</dt><dd>Windows 10 / 11（x64）</dd>
-              <dt>安装包</dt><dd>安装版约 1.1 MB，另有绿色 Zip</dd>
-              <dt>技术</dt><dd>.NET Framework 4.8 + WebView2</dd>
-            </dl>
-            <div class="plat__foot">
-              <a class="btn btn--sm" href="download.html?platform=pc">下载桌面端</a>
-              <a class="btn btn--sm btn--ghost" href="changelog.html#pc">桌面端更新日志</a>
-            </div>
+          </figure>
+          <h3>桌面端 · Star Pick PC</h3>
+          <dl class="spec">
+            <dt>最新版本</dt><dd data-ver="pc">v1.0.4</dd>
+            <dt>发布日</dt><dd data-ver-date="pc">2026-12-14</dd>
+            <dt>系统</dt><dd>Windows 10 / 11（x64）</dd>
+            <dt>安装包</dt><dd>安装版约 1.1 MB，另有绿色 Zip</dd>
+          </dl>
+          <div class="plat__foot">
+            <a class="btn btn--sm" href="download.html?platform=pc">下载桌面端</a>
+            <a class="btn btn--sm btn--ghost" href="changelog.html#pc">更新日志</a>
           </div>
         </article>
 
-        <article class="plat plat--android reveal">
-          <div class="plat__figure">
+        <article class="plat plat--android">
+          <figure class="plat__figure">
             <img src="assets/img/m-parse.jpg" alt="星拾手机端首页：短视频解析输入框与宝贝回家版块" loading="lazy" width="720" height="1560">
-          </div>
-          <div class="plat__body">
-            <div class="plat__title">
-              <h3>手机端 · 星拾取图</h3>
-              <small>Android</small>
-            </div>
-            <dl class="spec">
-              <dt>最新版本</dt><dd data-ver="android">v1.4.1</dd>
-              <dt>发布日</dt><dd data-ver-date="android">2026-12-14</dd>
-              <dt>系统</dt><dd>Android 7.0 及以上</dd>
-              <dt>安装包</dt><dd>APK 约 1.9 MB</dd>
-              <dt>技术</dt><dd>Java 原生壳 + WebView</dd>
-            </dl>
-            <div class="plat__foot">
-              <a class="btn btn--sm" href="download.html?platform=android">下载手机端</a>
-              <a class="btn btn--sm btn--ghost" href="changelog.html#android">手机端更新日志</a>
-            </div>
+          </figure>
+          <h3>手机端 · 星拾取图</h3>
+          <dl class="spec">
+            <dt>最新版本</dt><dd data-ver="android">v1.4.1</dd>
+            <dt>发布日</dt><dd data-ver-date="android">2026-12-14</dd>
+            <dt>系统</dt><dd>Android 7.0 及以上</dd>
+            <dt>安装包</dt><dd>APK 约 1.9 MB</dd>
+          </dl>
+          <div class="plat__foot">
+            <a class="btn btn--sm" href="download.html?platform=android">下载手机端</a>
+            <a class="btn btn--sm btn--ghost" href="changelog.html#android">更新日志</a>
           </div>
         </article>
       </div>
@@ -122,62 +102,48 @@
 
   <section class="section" id="features">
     <div class="wrap">
-      <div class="sec__head">
-        <div>
-          <p class="eyebrow"><i></i>What it does</p>
-          <h2>八件事，都在一个应用里</h2>
-        </div>
-        <p class="sec__note">下面每一条都在当前版本里能跑，不是规划。手机上叫「星拾取图」，桌面上叫「星拾」，功能以各自平台的实现为准。</p>
-      </div>
+      <h2>八件事，都在一个应用里</h2>
 
       <div class="index">
-        <div class="index__row reveal">
+        <div class="index__row">
           <span class="index__no">01</span>
           <h3 class="index__name">短视频解析</h3>
           <p class="index__desc">抖音、快手等常见分享链接，解析出视频、图集或实况照片，逐项勾选保存，记录留在「保存」页。</p>
-          <span class="index__tag">双端</span>
         </div>
-        <div class="index__row reveal">
+        <div class="index__row">
           <span class="index__no">02</span>
           <h3 class="index__name">字幕解析</h3>
           <p class="index__desc">解析模式下拉框切到「字幕解析」，填一次自己的 API Key，提取口播文案，按句分段，可一键或分段复制。</p>
-          <span class="index__tag">双端</span>
         </div>
-        <div class="index__row reveal">
+        <div class="index__row">
           <span class="index__no">03</span>
           <h3 class="index__name">宝贝回家</h3>
           <p class="index__desc">解析页底部的公益位，随机展示一条走失 / 寻亲信息，整张卡片可点开原始寻亲页。</p>
-          <span class="index__tag">双端</span>
         </div>
-        <div class="index__row reveal">
+        <div class="index__row">
           <span class="index__no">04</span>
           <h3 class="index__name">在线音乐</h3>
           <p class="index__desc">搜索、歌单与排行榜；手机端六个平台可切，一次出 30 首，「查看更多」接着翻，搜索结果与歌单都能整批播放。</p>
-          <span class="index__tag">双端</span>
         </div>
-        <div class="index__row reveal">
+        <div class="index__row">
           <span class="index__no">05</span>
           <h3 class="index__name">本地播放器</h3>
           <p class="index__desc">播放列表、多歌单、最近播放、缓存上限；本地音频缺封面或缺歌词会自动去平台补齐，找不到隔十分钟再试。</p>
-          <span class="index__tag">双端</span>
         </div>
-        <div class="index__row reveal">
+        <div class="index__row">
           <span class="index__no">06</span>
           <h3 class="index__name">歌词与 K 歌</h3>
           <p class="index__desc">滚动歌词按当前句居中、行数可选；手机端 K 歌固定两行逐字唱亮，桌面端另有独立的桌面歌词窗。</p>
-          <span class="index__tag">双端</span>
         </div>
-        <div class="index__row reveal">
+        <div class="index__row">
           <span class="index__no">07</span>
           <h3 class="index__name">网易云热评</h3>
           <p class="index__desc">播放页飘出的深色卡片，每 3 到 12 秒翻一张；桌面端最多叠四层，手机端最多叠三张，带点赞数。</p>
-          <span class="index__tag">双端</span>
         </div>
-        <div class="index__row reveal">
+        <div class="index__row">
           <span class="index__no">08</span>
           <h3 class="index__name">界面与在线更新</h3>
           <p class="index__desc">深色 / 浅色两套主题、方形圆形全屏黑胶四种封面、简体繁体一键切换；启动读 latest.json，比版本号并校验体积与 SHA-256 后更新。</p>
-          <span class="index__tag">双端</span>
         </div>
       </div>
     </div>
@@ -185,37 +151,31 @@
 
   <section class="section" id="shots">
     <div class="wrap">
-      <div class="sec__head">
-        <div>
-          <p class="eyebrow"><i></i>Screens</p>
-          <h2>真实运行的界面</h2>
-        </div>
-        <p class="sec__note">下面五张是在 Windows 桌面与 Android 模拟器上实际打开软件截的，没有重绘、没有搭假界面。</p>
-      </div>
+      <h2>真实运行的界面</h2>
 
       <div class="gallery">
-        <figure class="frame reveal">
+        <figure class="frame">
           <img src="assets/img/pc-parse.jpg" alt="桌面端解析页" loading="lazy" width="1440" height="880">
-          <figcaption><b>解析</b>贴链接、看结果、进宝贝回家</figcaption>
+          <figcaption>解析</figcaption>
         </figure>
-        <figure class="frame reveal">
+        <figure class="frame">
           <img src="assets/img/pc-settings.jpg" alt="桌面端设置页" loading="lazy" width="1440" height="880">
-          <figcaption><b>设置</b>解析、语言、权限与更新</figcaption>
+          <figcaption>设置</figcaption>
         </figure>
       </div>
 
-      <div class="phones" style="margin-top: clamp(32px, 4vw, 56px)">
+      <div class="phones">
         <figure class="phone">
           <div class="phone__screen"><img src="assets/img/m-parse.jpg" alt="手机端解析页" loading="lazy" width="720" height="1560"></div>
-          <p><b>解析</b>首页贴链接，底部是公益位</p>
+          <figcaption>解析</figcaption>
         </figure>
         <figure class="phone">
           <div class="phone__screen"><img src="assets/img/m-music.jpg" alt="手机端音乐播放页" loading="lazy" width="720" height="1560"></div>
-          <p><b>音乐</b>封面、歌词、倍速与音效</p>
+          <figcaption>音乐</figcaption>
         </figure>
         <figure class="phone">
           <div class="phone__screen"><img src="assets/img/m-settings.jpg" alt="手机端设置页" loading="lazy" width="720" height="1560"></div>
-          <p><b>设置</b>解析次数与记录、主题外观</p>
+          <figcaption>设置</figcaption>
         </figure>
       </div>
     </div>
@@ -223,35 +183,19 @@
 
   <section class="section" id="download">
     <div class="wrap">
-      <div class="sec__head">
-        <div>
-          <p class="eyebrow"><i></i>Download</p>
-          <h2>下载最新版</h2>
-        </div>
-        <p class="sec__note">版本号与安装包都在 Gitee 发行版里。点下载会先读仓库的最新标签，再按「仓库 + 标签 + 文件名」组合出直链，所以不会拿到过期的旧包。</p>
-      </div>
+      <h2>下载最新版</h2>
 
       <div class="dl">
-        <article class="dl__card reveal">
+        <article class="dl__card">
           <h3>Windows 桌面端</h3>
           <div class="dl__ver"><strong data-ver="pc">v1.0.4</strong><span>发布于 <span data-ver-date="pc">2026-12-14</span> · 约 1.1 MB</span></div>
-          <p>双击安装，选目录时默认落在第一个非 C 盘的固定盘，可以勾「创建桌面快捷方式」与「开机自启动」。装完自建 Star-pick-pc 数据目录。</p>
           <a class="btn" href="download.html?platform=pc">前往下载</a>
-          <div class="dl__alt">
-            <span>绿色免安装：</span>
-            <a href="download.html?platform=pc">同页可下 Zip 版</a>
-          </div>
         </article>
 
-        <article class="dl__card reveal">
+        <article class="dl__card">
           <h3>Android 手机端</h3>
           <div class="dl__ver"><strong data-ver="android">v1.4.1</strong><span>发布于 <span data-ver-date="android">2026-12-14</span> · 约 1.9 MB</span></div>
-          <p>手机直接安装 APK，安装时允许「安装未知来源应用」。保存的作品落在相册的 <code>DCIM/星拾取图</code> 目录。</p>
           <a class="btn" href="download.html?platform=android">前往下载</a>
-          <div class="dl__alt">
-            <span>也可以：</span>
-            <a href="https://gitee.com/dingyiyun/Star-Pick/releases" target="_blank" rel="noopener">到 Gitee 发行版页手动下</a>
-          </div>
         </article>
       </div>
     </div>
@@ -259,13 +203,7 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="sec__head">
-        <div>
-          <p class="eyebrow"><i></i>Questions</p>
-          <h2>装之前常问的几件事</h2>
-        </div>
-        <p class="sec__note">这些都是仓库文档里写明的实际情况，遇到别的可以在 Gitee 提 Issue。</p>
-      </div>
+      <h2>装之前常问的几件事</h2>
 
       <div class="faq">
         <details>
@@ -301,10 +239,8 @@
 <footer class="foot">
   <div class="wrap foot__inner">
     <div class="foot__brand">
-      <div>
-        <strong>星拾</strong>
-        <span>短视频解析 · 本地播放器 · 无忧易连</span>
-      </div>
+      <strong>星拾</strong>
+      <span class="foot__tagline">短视频解析 · 本地播放器 · 无忧易连</span>
     </div>
     <nav class="foot__links" aria-label="相关链接">
       <a href="https://gitee.com/dingyiyun/star-pick-pc" target="_blank" rel="noopener">桌面端仓库</a>
