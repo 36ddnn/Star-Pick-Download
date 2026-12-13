@@ -261,6 +261,7 @@ code {
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
 
 .stage { position: relative; }
+.stage picture { display: block; }
 .shot-pc { margin: 0; position: relative; z-index: 1; }
 .shot-pc img {
   border-radius: var(--r-md);
@@ -649,6 +650,7 @@ code {
 @media (max-width: 620px) {
   :root { --pad: var(--s5); }
   .stage__spec { justify-content: flex-start; }
+  .shot-pc img { width: min(64%, 240px); margin-inline: auto; }
   .nav { display: none; }
   .index__row { grid-template-columns: 32px 1fr; }
   .index__desc { grid-column: 2; }
