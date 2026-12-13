@@ -13,7 +13,6 @@ assets/js/version.js    Gitee 版本探测（api/v5 releases，10 分钟缓存�
 assets/js/download.js   下载页倒计时跳转与取消
 assets/js/site.js       淡入、年份、版本号填充、复制直链
 assets/img/             品牌 logo 与两端真实运行截图
-.github/workflows/pages.yml  推 main 后自动发布到 GitHub Pages
 ```
 
 无框架、无构建，纯静态页面，直接丢到任意静态托管即可。
@@ -40,8 +39,8 @@ python -m http.server 8123
 ## 远端与发布
 
 - 远端：`origin` = `git@github.com:36ddnn/Star-Pick-Download.git`（SSH）
-- 推送 `main` 后，`pages.yml` 会构建并发布到 GitHub Pages。
-- 首次需要在仓库 Settings → Pages 把 Source 选成 **GitHub Actions**，之后每次 push 自动更新。
+- Pages 已开着「Deploy from a branch」，源分支 `main`、目录 `/`（根目录）：推上去一两分钟就自动更新。
+- 线上地址：<https://36ddnn.github.io/Star-Pick-Download/>（根目录即 `index.html`）
 
 ## 常用命令
 
