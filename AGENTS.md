@@ -65,7 +65,7 @@
 
 ## 9. 版本管理：改动即提交并推送
 
-- 每次改动后自动做本地提交，并推送到远端仓库 `origin`（`https://github.com/36ddnn/Star-Pick-Download.git`）。
+- 每次改动后自动做本地提交，并推送到远端仓库 `origin`（`git@github.com:36ddnn/Star-Pick-Download.git`）。
 - 推送失败（无凭证、网络、冲突）必须如实报错并给出解决办法，不许假装推成功。
 - 每次对工作区产生文件改动（新建、修改、删除、移动）后，立即在本地 git 提交，不留未提交的改动过夜。
 - 一次任务一次提交，提交信息说明改了什么，格式 `类型: 说明`（如 `feat: 新增登录页`、`fix: 修复导出乱码`、`docs: 更新 AGENTS.md`）。
@@ -79,7 +79,8 @@
   - `aesthetic-upgrade`（审美外挂）：设计方向、海报与网页动效、去模板感。
   - `web-design-polish`（网页设计精修）：视觉层级、排版、交互动效精修。
 - 已有 `.gitignore` 排除 `node_modules/`、构建产物、`.env*`、密钥与 `.memsearch/`；新增依赖或产物目录时同步更新它。
-- 远端仓库：`origin` = `https://github.com/36ddnn/Star-Pick-Download.git`（公开仓库），本地 `main` 跟踪 `origin/main`。
+- 远端仓库：`origin` = `git@github.com:36ddnn/Star-Pick-Download.git`（SSH，公开仓库），本地 `main` 跟踪 `origin/main`。
+- 推送走 SSH，密钥 `C:\Users\Administrator\.ssh\id_ed25519_starpick`；`core.sshCommand` 固定为 `C:/Windows/System32/OpenSSH/ssh.exe`，因为 git 自带的 MSYS 版 ssh 在本机报 `couldn't create signal pipe` 跑不起来。HTTPS 方式在本机不可用（schannel 取不到凭证）。
 
 ## 说话方式
 
