@@ -759,7 +759,7 @@ html.is-pc .foot__swap { display: block; }
   .shot-pc img { width: min(64%, 240px); margin-inline: auto; }
   .nav { display: none; }
   .index__row { grid-template-columns: 32px 1fr; }
-    .phones { grid-template-columns: 1fr; }
+  .phones { grid-template-columns: 1fr; }
   .plat .glass.spec-card { margin-inline: 0; }
 }
 
