@@ -335,6 +335,21 @@ html.is-android [data-only="pc"] { display: none; }
   }
 }
 
+/* 电脑访客想拿 APK 时的出口，只在 is-pc 下出现 */
+.foot__swap {
+  display: none;
+  margin: var(--s3) 0 0;
+  font-size: var(--fs-xs);
+}
+html.is-pc .foot__swap { display: block; }
+.foot__swap a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.foot__swap a:hover { color: var(--text); }
+
 /* ---------- 微信 / QQ 内置浏览器引导 ---------- */
 /* 由 site.js 在检测到内置浏览器时插入，其余场合不会有这些节点。 */
 .inapp {
