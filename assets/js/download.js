@@ -119,7 +119,6 @@
 
       var target = info[wanted];
       var other = wanted === 'pc' ? info.android : info.pc;
-      var live = info.pc.live || info.android.live;
 
       if (!target.live) {
         setStatus('没读到最新版本，用内置版本号兜底', 'v' + target.version);
@@ -140,7 +139,6 @@
         return;
       }
 
-      if (!live) return;
       startCountdown(wanted, target);
     });
   }
